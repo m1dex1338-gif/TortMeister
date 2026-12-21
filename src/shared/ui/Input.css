@@ -1,0 +1,7 @@
+.input { display: flex; flex-direction: column; gap: var(--input-gap); min-width: 0; color: var(--input-text-label); }
+.input__box { display: flex; align-items: center; gap: var(--input-gap); height: var(--input-height); padding: 0 var(--input-padding-x); background: var(--input-bg-default); border: var(--input-border-width) solid var(--input-border-default); border-radius: var(--input-radius); color: var(--input-text-value); }
+.input__box:hover { border-color: var(--input-border-hover); }
+.input__box:focus-within { border-color: var(--input-border-focus); outline: var(--input-focus-width) solid var(--input-border-focus); }
+.input__box input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
+.input__box input::placeholder { color: var(--input-text-placeholder); }
+.input__box.input__box--disabled { background: var(--input-bg-disabled); border-color: var(--input-border-disabled); color: var(--input-text-disabled); }
