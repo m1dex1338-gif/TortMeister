@@ -1,0 +1,10 @@
+.button { display: inline-flex; align-items: center; justify-content: center; gap: var(--button-gap); height: var(--button-height); min-width: var(--button-width); padding: 0 var(--button-padding-x); border: var(--button-border-width) solid transparent; border-radius: var(--button-radius); font: var(--type-weight-strong) var(--type-small-size) / var(--type-small-line) var(--type-family); cursor: pointer; }
+.button--primary { background: var(--button-primary-bg-default); color: var(--button-primary-text-default); }
+.button--primary:hover { background: var(--button-primary-bg-hover); }
+.button--primary:active { background: var(--button-primary-bg-pressed); }
+.button--secondary { background: var(--button-secondary-bg-default); border-color: var(--button-secondary-border-default); color: var(--button-secondary-text-default); }
+.button--secondary:hover { background: var(--button-secondary-bg-hover); border-color: var(--button-secondary-border-hover); }
+.button--secondary:active { background: var(--button-secondary-bg-pressed); border-color: var(--button-secondary-border-pressed); }
+.button:focus-visible { outline: var(--button-focus-width) solid var(--button-focus-ring); outline-offset: var(--button-focus-width); }
+.button.button--primary:disabled { background: var(--button-primary-bg-disabled); color: var(--button-primary-text-disabled); cursor: not-allowed; }
+.button.button--secondary:disabled { background: var(--button-secondary-bg-disabled); border-color: var(--button-secondary-border-disabled); color: var(--button-secondary-text-disabled); cursor: not-allowed; }
