@@ -1,0 +1,7 @@
+.steps { display: flex; flex-direction: column; gap: var(--space-2xl); }
+.steps h2 { font-size: var(--type-h2-size); line-height: var(--type-h2-line); }
+.steps__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-gutter); align-items: start; }
+.card.step { gap: var(--space-compact); padding: var(--space-lg); border-radius: var(--radius-xl); }
+.step h3 { font-size: var(--type-h4-size); line-height: var(--type-h4-line); }
+.step p { color: var(--color-text-secondary); }
+@media (width < 48rem) { .steps { display: none; } }
