@@ -1,14 +1,23 @@
 import { Card } from '../../shared/ui/Card';
 import { Badge } from '../../shared/ui/Badge';
-import { IconCake } from '../../shared/icons/icons';
+import { CakePhoto } from '../gallery/CakePhoto';
+import { cakes } from '../gallery/cakes';
+import { formatDate, shortDate } from './availability';
 
-export function BakerCard({ name, date, price, rating }) {
+export function BakerCard({ baker, heading: Heading = 'h3', selectedDate, filters, compactDate = false }) {
+  const cake = cakes.find(({ bakerId }) => bakerId === baker.id);
+  const date = selectedDate || baker.dates[0];
+  const displayDate = baker.featured && !compactDate ? formatDate : shortDate;
+  const query = new URLSearchParams(filters);
+  if (selectedDate) query.set('date', selectedDate);
+  const href = `#/bakers/${baker.id}${query.size ? '?' + query : ''}`;
+
   return (
     <Card className="baker">
-      <div className="baker__photo"><IconCake /></div>
-      <h3>{name}</h3>
-      <Badge>Вільно: {date}</Badge>
-      <p className="baker__meta"><strong>від {price} грн/кг</strong><span>★ {rating}</span></p>
+      <CakePhoto cake={cake} className="baker__photo" />
+      <Heading><a href={href}>{baker.name}</a></Heading>
+      {date ? <Badge>Вільно: {displayDate(date)}</Badge> : <Badge tone="neutral">Немає вільних дат</Badge>}
+      <p className="baker__meta"><strong>від {baker.price} грн/кг</strong><span>★ {baker.ratingLabel} ({baker.reviews})</span></p>
     </Card>
   );
 }

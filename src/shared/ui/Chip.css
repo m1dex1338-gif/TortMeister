@@ -1,0 +1,23 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--size-touch-min);
+  padding: 0 var(--space-md);
+  font: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-bg-surface);
+  border: var(--stroke-default) solid var(--color-border-control);
+  border-radius: var(--radius-pill);
+}
+
+button.chip { cursor: pointer; }
+button.chip:hover { background: var(--color-bg-surface-muted); }
+.chip[aria-pressed="true"] {
+  background: var(--color-bg-brand-subtle);
+  border-color: var(--color-border-brand);
+}
+button.chip:focus-visible {
+  outline: var(--stroke-focus) solid var(--color-border-focus);
+  outline-offset: var(--stroke-focus);
+}

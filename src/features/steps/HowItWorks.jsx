@@ -8,9 +8,9 @@ const steps = [
   ['Отримайте підтвердження', 'Кондитер підтвердить замовлення протягом 24 годин.'],
 ];
 
-export function HowItWorks() {
+export function HowItWorks({ showOnMobile }) {
   return (
-    <section className="steps">
+    <section id="steps" className={showOnMobile ? 'steps steps--visible' : 'steps'}>
       <h2>Як це працює</h2>
       <div className="steps__grid">
         {steps.map(([title, text], i) => (

@@ -4,4 +4,8 @@
 .card.step { gap: var(--space-compact); padding: var(--space-lg); border-radius: var(--radius-xl); }
 .step h3 { font-size: var(--type-h4-size); line-height: var(--type-h4-line); }
 .step p { color: var(--color-text-secondary); }
-@media (width < 48rem) { .steps { display: none; } }
+@media (width < 48rem) {
+  .steps:not(.steps--visible) { display: none; }
+  .steps__grid { grid-template-columns: 1fr; }
+  .steps h2 { font-size: var(--type-h3-size); line-height: var(--type-h3-line); }
+}
