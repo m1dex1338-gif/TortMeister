@@ -56,6 +56,7 @@
   --size-44: 44px;
   --size-48: 48px;
   --size-56: 56px;
+  --size-440: 440px;
   --font-size-12: 12px;
   --font-size-14: 14px;
   --font-size-16: 16px;
@@ -109,6 +110,7 @@
   --size-control-compact: var(--size-40);
   --size-touch-min: var(--size-44);
   --size-button-large: var(--size-56);
+  --size-account-dialog: var(--size-440);
   --type-h1-size: var(--font-size-40);
   --type-h1-line: var(--line-height-48);
   --type-h2-size: var(--font-size-32);

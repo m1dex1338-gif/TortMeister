@@ -10,7 +10,7 @@ const steps = [
 
 export function HowItWorks() {
   return (
-    <section className="steps">
+    <section id="steps" className="steps">
       <h2>Як це працює</h2>
       <div className="steps__grid">
         {steps.map(([title, text], i) => (
