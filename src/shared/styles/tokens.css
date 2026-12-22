@@ -56,7 +56,14 @@
   --size-44: 44px;
   --size-48: 48px;
   --size-56: 56px;
+  --size-120: 120px;
+  --size-220: 220px;
+  --size-240: 240px;
+  --size-380: 380px;
+  --size-400: 400px;
   --size-440: 440px;
+  --size-476: 476px;
+  --size-560: 560px;
   --font-size-12: 12px;
   --font-size-14: 14px;
   --font-size-16: 16px;
@@ -194,6 +201,21 @@
   --header-height: var(--space-3xl);
   --header-padding-x: var(--space-page-margin);
   --header-padding-x-mobile: var(--space-page-margin-mobile);
+  --footer-height: var(--size-120);
+  --directory-date-width: var(--size-220);
+  --directory-sort-width: var(--size-240);
+  --profile-image-width: var(--size-560);
+  --profile-image-height: var(--size-380);
+  --order-summary-width: var(--size-400);
+  --dialog-width: var(--size-560);
+  --dialog-content-min-height: var(--size-476);
+  --dialog-padding: var(--space-xl);
+  --dialog-padding-compact: var(--space-md);
+  --dialog-control-size: var(--size-touch-min);
+  --dialog-icon-offset: calc((var(--icon-md) - var(--dialog-control-size)) / 2);
+  --dialog-day-busy: var(--color-bg-disabled);
+  --dialog-day-free: var(--color-border-control);
+  --dialog-day-selected: var(--color-bg-brand);
   --footer-bg: var(--color-bg-surface-muted);
   --footer-text: var(--color-text-secondary);
 

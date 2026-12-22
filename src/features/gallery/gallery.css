@@ -1,5 +1,6 @@
 .cake-photo {
   display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   overflow: hidden;
   aspect-ratio: var(--ratio-cake-photo);
   border-radius: var(--radius-md);
