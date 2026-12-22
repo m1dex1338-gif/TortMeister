@@ -7,12 +7,13 @@ import { ThemeToggle } from '../features/theme/ThemeToggle';
 import { SignInDialog } from '../features/account/SignInDialog';
 import { Hero } from '../features/search/Hero';
 import { PopularBakers } from '../features/bakers/PopularBakers';
-import { bakers } from '../features/bakers/bakers';
+import { bakers, popularBakers } from '../features/bakers/bakers';
 import { HowItWorks } from '../features/steps/HowItWorks';
 import './App.css';
 
 const BakerDirectory = lazy(() => import('../features/bakers/BakerDirectory').then(({ BakerDirectory }) => ({ default: BakerDirectory })));
 const BakerProfile = lazy(() => import('../features/bakers/BakerProfile').then(({ BakerProfile }) => ({ default: BakerProfile })));
+const OrderPage = lazy(() => import('../features/order/OrderPage').then(({ OrderPage }) => ({ default: OrderPage })));
 const Gallery = lazy(() => import('../features/gallery/Gallery').then(({ Gallery }) => ({ default: Gallery })));
 
 function subscribeToHash(callback) {
@@ -29,7 +30,7 @@ function PageSkeleton() {
     <section className="subpage" role="status" aria-label="Завантаження сторінки">
       <Skeleton className="page-skeleton__title" />
       <div className="bakers__grid">
-        {bakers.slice(0, 4).map(({ id }) => (
+        {popularBakers.map(({ id }) => (
           <Card className="baker" key={id}>
             <Skeleton className="baker__photo" />
             <Skeleton className="page-skeleton__line" />
@@ -44,9 +45,17 @@ function PageContent({ path, query, showSteps }) {
   if (path === '/bakers') return <BakerDirectory query={query} />;
   if (path === '/gallery') return <Gallery />;
 
-  if (path.startsWith('/bakers/')) {
-    const baker = bakers.find(({ id }) => path === `/bakers/${id}`);
-    if (baker) return <BakerProfile baker={baker} />;
+  const bakerRoute = /^\/bakers\/([^/]+)(\/order)?$/.exec(path);
+  if (bakerRoute) {
+    const baker = bakers.find(({ id }) => id === bakerRoute[1]);
+    if (baker) {
+      const date = query.get('date');
+      const selectedDate = baker.dates.includes(date) ? date : '';
+      if (bakerRoute[2] && baker.dates.length) {
+        return <OrderPage key={baker.id + selectedDate} baker={baker} selectedDate={selectedDate} query={query} />;
+      }
+      return <BakerProfile key={baker.id} baker={baker} selectedDate={selectedDate} query={query} />;
+    }
   }
 
   if (path === '/') {

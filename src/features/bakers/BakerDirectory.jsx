@@ -11,11 +11,7 @@ import './bakers.css';
 import './Directory.css';
 
 const pageSize = 8;
-const calendar = { dates: [...new Set(bakers.flatMap((baker) => baker.dates))].sort() };
-
-function getRating(baker) {
-  return Number.parseFloat(baker.rating.replace(',', '.'));
-}
+const calendar = { dates: [...new Set(bakers.flatMap((baker) => baker.dates))] };
 
 export function BakerDirectory({ query }) {
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -49,7 +45,7 @@ export function BakerDirectory({ query }) {
 
   if (sort === 'cheapest') matchingBakers.sort((a, b) => a.price - b.price);
   if (sort === 'priciest') matchingBakers.sort((a, b) => b.price - a.price);
-  if (sort === 'rating') matchingBakers.sort((a, b) => getRating(b) - getRating(a));
+  if (sort === 'rating') matchingBakers.sort((a, b) => b.rating - a.rating);
 
   const visibleBakers = showAll ? matchingBakers : matchingBakers.slice(0, pageSize);
 
@@ -108,7 +104,7 @@ export function BakerDirectory({ query }) {
       {matchingBakers.length ? (
         <div className="bakers__grid">
           {visibleBakers.map((baker) => (
-            <BakerCard key={baker.id} baker={baker} heading="h2" selectedDate={date} />
+            <BakerCard key={baker.id} baker={baker} heading="h2" selectedDate={date} filters={query} />
           ))}
         </div>
       ) : (

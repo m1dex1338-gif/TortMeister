@@ -26,7 +26,7 @@ function buildMonth(month) {
 
 export function DateDialog({ baker, weight, date, onClose, onConfirm }) {
   const available = new Set(baker.dates);
-  const [selected, setSelected] = useState(() => available.has(date) ? date : [...available].sort()[0] || '');
+  const [selected, setSelected] = useState(() => available.has(date) ? date : baker.dates[0] || '');
   const [month, setMonth] = useState(() => (selected || new Date().toISOString()).slice(0, 7));
   const calendar = buildMonth(month);
   const hasPrevious = baker.dates.some((iso) => iso.slice(0, 7) < month);
@@ -77,11 +77,14 @@ export function DateDialog({ baker, weight, date, onClose, onConfirm }) {
             if (!iso.startsWith(month)) return <span key={iso} aria-hidden="true">{day}</span>;
 
             const free = available.has(iso);
+            const booked = baker.booked?.includes(iso);
+            const status = free ? 'вільно' : booked ? 'зайнято' : 'недоступно';
             return (
               <button
                 key={iso}
                 type="button"
-                aria-label={`${formatDate(iso)}, ${free ? 'вільно' : 'зайнято'}`}
+                aria-label={`${formatDate(iso)}, ${status}`}
+                data-booked={booked}
                 disabled={!free}
                 aria-pressed={iso === visibleSelection}
                 onClick={() => setSelected(iso)}

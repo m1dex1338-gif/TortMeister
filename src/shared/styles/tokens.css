@@ -45,6 +45,7 @@
   --space-8: 8px;
   --space-12: 12px;
   --space-16: 16px;
+  --space-18: 18px;
   --space-20: 20px;
   --space-24: 24px;
   --space-32: 32px;
@@ -204,8 +205,10 @@
   --footer-height: var(--size-120);
   --directory-date-width: var(--size-220);
   --directory-sort-width: var(--size-240);
+  --profile-photo-ratio: 28 / 19;
   --profile-image-width: var(--size-560);
   --profile-image-height: var(--size-380);
+  --order-summary-padding-bottom: var(--space-18);
   --order-summary-width: var(--size-400);
   --dialog-width: var(--size-560);
   --dialog-content-min-height: var(--size-476);
