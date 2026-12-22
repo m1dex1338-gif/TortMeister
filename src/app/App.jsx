@@ -29,7 +29,7 @@ function PageSkeleton() {
     <section className="subpage" role="status" aria-label="Завантаження сторінки">
       <Skeleton className="page-skeleton__title" />
       <div className="bakers__grid">
-        {bakers.map(({ id }) => (
+        {bakers.slice(0, 4).map(({ id }) => (
           <Card className="baker" key={id}>
             <Skeleton className="baker__photo" />
             <Skeleton className="page-skeleton__line" />

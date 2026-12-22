@@ -1,0 +1,96 @@
+body:has(.order-dialog[open]) { overflow: hidden; }
+
+.order-dialog {
+  width: var(--dialog-width);
+  max-width: calc(100% - var(--space-xl));
+  max-height: calc(100% - var(--space-xl));
+  padding: var(--dialog-padding);
+  border: var(--stroke-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  overscroll-behavior: contain;
+}
+
+.order-dialog::backdrop { background: var(--color-bg-overlay); }
+
+.order-dialog__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-height: var(--dialog-content-min-height);
+}
+
+.order-dialog__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.order-dialog__header h2 {
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-line);
+}
+
+.order-dialog__header p {
+  margin-top: var(--space-xs);
+  color: var(--color-text-secondary);
+}
+
+.order-dialog__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--dialog-control-size);
+  height: var(--dialog-control-size);
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.order-dialog__icon:last-child { margin-right: var(--dialog-icon-offset); }
+.order-dialog__icon:first-child { margin-left: var(--dialog-icon-offset); }
+.order-dialog__icon:enabled:hover { background: var(--color-bg-surface-muted); }
+.order-dialog__icon:disabled { color: var(--color-text-disabled); cursor: not-allowed; }
+
+.order-dialog__icon svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.66667;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.order-dialog :is(button, input[type="checkbox"]):focus-visible {
+  outline: var(--stroke-focus) solid var(--color-border-focus);
+  outline-offset: var(--stroke-focus);
+}
+
+.order-dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-compact);
+  margin-top: auto;
+  padding-top: var(--space-xs);
+}
+
+.order-dialog__actions .button {
+  width: var(--button-width);
+  min-width: 0;
+  padding-inline: var(--space-sm);
+  height: auto;
+  min-height: var(--button-height);
+}
+
+@media (width < 48rem) {
+  .order-dialog { padding: var(--dialog-padding-compact); }
+  .order-dialog__form { min-height: 0; }
+  .order-dialog__actions { flex-wrap: wrap; }
+  .order-dialog__actions .button { flex: 1 1 auto; }
+}
