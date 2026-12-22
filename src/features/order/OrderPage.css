@@ -128,9 +128,36 @@
 @media (width < 72rem) {
   .order-form { grid-template-columns: minmax(0, 1fr); }
 }
+.order-form__date-picker button {
+  justify-content: space-between;
+  text-align: start;
+  color: var(--input-text-placeholder);
+  font: inherit;
+  cursor: pointer;
+}
+.order-form__date-picker svg { color: var(--input-text-value); }
+.order-form__date-hint {
+  position: absolute;
+  width: var(--stroke-default);
+  height: var(--stroke-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 @media (width < 48rem) {
-  .order-form { gap: var(--space-md); }
-  .order-form__fields, .card.order-summary, .card.order-preview { padding: var(--space-md); }
-  .order-form__date .button, .order-preview__actions .button { width: 100%; }
-  .reference { flex-direction: column; }
+  .subpage.order { gap: var(--space-cozy); }
+  .order-form { gap: var(--space-lg); }
+  .order .breadcrumb [aria-current] { display: none; }
+  .order-form__fields {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .order-form__quantity { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .card.order-summary, .card.order-preview { padding: var(--space-md); }
+  .card.order-summary, .order-summary dl { gap: var(--space-compact); }
+  .order-summary h2 { font-size: var(--type-h4-size); line-height: var(--type-h4-line); }
+  .order-summary dd { font-weight: var(--type-weight-regular); }
+  .order-preview__actions .button { width: 100%; }
 }
