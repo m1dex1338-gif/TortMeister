@@ -196,6 +196,12 @@
   --footer-text: var(--color-text-secondary);
 
   /* Розміри з кадрів, для яких у Figma немає змінних */
+  --ratio-square: 1;
+  --duration-loading-pulse: 900ms;
+  --ratio-cake-photo: var(--ratio-square);
+  --motion-skeleton: var(--duration-loading-pulse);
+  --color-bg-skeleton: var(--color-bg-surface-muted);
+  --color-bg-skeleton-highlight: var(--color-border-subtle);
   --layout-max: 1440px;
   --layout-title: 780px;
   --card-height: 280px;

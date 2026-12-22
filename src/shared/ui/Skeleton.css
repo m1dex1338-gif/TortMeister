@@ -1,0 +1,13 @@
+.skeleton {
+  background: var(--color-bg-skeleton);
+  border-radius: var(--radius-md);
+  animation: skeleton-pulse var(--motion-skeleton) ease-in-out infinite alternate;
+}
+
+@keyframes skeleton-pulse {
+  to { background: var(--color-bg-skeleton-highlight); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton { animation: none; }
+}
