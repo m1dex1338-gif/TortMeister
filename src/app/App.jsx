@@ -40,7 +40,7 @@ function PageSkeleton() {
   );
 }
 
-function PageContent({ path, query }) {
+function PageContent({ path, query, showSteps }) {
   if (path === '/bakers') return <BakerDirectory query={query} />;
   if (path === '/gallery') return <Gallery />;
 
@@ -54,7 +54,7 @@ function PageContent({ path, query }) {
       <>
         <Hero />
         <PopularBakers />
-        <HowItWorks />
+        <HowItWorks showOnMobile={showSteps} />
       </>
     );
   }
@@ -85,10 +85,10 @@ export function App() {
 
   return (
     <div className="app">
-      <SignInDialog renderTrigger={(openSignIn) => <Header route={path} actions={<ThemeToggle />} onSignIn={openSignIn} />} />
+      <Header route={path} actions={<ThemeToggle />} account={<SignInDialog />} />
       <main className="page" ref={main} tabIndex={-1}>
         <Suspense fallback={<PageSkeleton />}>
-          <PageContent path={path} query={new URLSearchParams(search)} />
+          <PageContent path={path} query={new URLSearchParams(search)} showSteps={hash === '#steps'} />
         </Suspense>
       </main>
       <Footer />

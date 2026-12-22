@@ -2,12 +2,12 @@ import { useRef } from 'react';
 import { Button } from '../../shared/ui/Button';
 import './SignInDialog.css';
 
-export function SignInDialog({ renderTrigger }) {
+export function SignInDialog() {
   const dialog = useRef(null);
 
   return (
     <>
-      {renderTrigger(() => dialog.current.showModal())}
+      <Button variant="secondary" onClick={() => dialog.current.showModal()}>Увійти</Button>
       <dialog className="sign-in" ref={dialog} aria-labelledby="sign-in-title">
         <div className="sign-in__content">
           <h2 id="sign-in-title">Увійти</h2>

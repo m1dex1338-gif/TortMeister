@@ -7,7 +7,7 @@
 .header__actions .header__menu { display: none; }
 .footer { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-xl) var(--header-padding-x); min-height: calc(var(--space-3xl) + var(--space-2xl)); background: var(--footer-bg); border: var(--stroke-default) solid var(--color-border-subtle); color: var(--footer-text); }
 .footer__nav { display: flex; gap: var(--space-lg); }
-@media (width < 48rem) {
+@media (width < 64rem) {
   .header { padding: 0 var(--header-padding-x-mobile); gap: var(--space-sm); }
   .header__actions .header__menu { display: inline-flex; }
   .header__nav { display: none; }
