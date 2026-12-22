@@ -53,9 +53,14 @@
 .directory__more { justify-self: center; }
 
 @media (width < 48rem) {
-  .directory__date,
-  .directory__sort {
+  .subpage.directory { gap: var(--space-cozy); }
+  .directory__heading { justify-content: space-between; }
+  .directory__filters { gap: var(--space-lg) var(--space-sm); }
+  .directory__date {
     width: 100%;
     margin-bottom: 0;
   }
+  .directory__sort { display: none; }
+  .directory__more { justify-self: stretch; }
+  .directory .bakers__grid { gap: var(--space-cozy); }
 }

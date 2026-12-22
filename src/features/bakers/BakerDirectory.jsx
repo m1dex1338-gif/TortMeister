@@ -7,13 +7,15 @@ import { DateDialog } from '../order/dialogs/DateDialog';
 import { BakerCard } from './BakerCard';
 import { bakers } from './bakers';
 import { formatDate, parseDate } from './availability';
+import { useMobileLayout } from '../../shared/hooks/useMobileLayout';
 import './bakers.css';
 import './Directory.css';
 
-const pageSize = 8;
 const calendar = { dates: [...new Set(bakers.flatMap((baker) => baker.dates))] };
 
 export function BakerDirectory({ query }) {
+  const mobile = useMobileLayout();
+  const pageSize = mobile ? 3 : 8;
   const [calendarOpen, setCalendarOpen] = useState(false);
   const occasion = query.get('occasion')?.trim() ?? '';
   const dateText = query.get('date')?.trim() ?? '';
@@ -104,7 +106,7 @@ export function BakerDirectory({ query }) {
       {matchingBakers.length ? (
         <div className="bakers__grid">
           {visibleBakers.map((baker) => (
-            <BakerCard key={baker.id} baker={baker} heading="h2" selectedDate={date} filters={query} />
+            <BakerCard key={baker.id} baker={baker} heading="h2" compactDate={mobile} selectedDate={date} filters={query} />
           ))}
         </div>
       ) : (

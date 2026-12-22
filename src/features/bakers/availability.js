@@ -2,6 +2,14 @@ const formatter = new Intl.DateTimeFormat('uk-UA', {
   day: 'numeric', month: 'long', timeZone: 'UTC',
 });
 
+const formatterWithYear = new Intl.DateTimeFormat('uk-UA', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+
+export function formatDateWithYear(iso) {
+  return formatterWithYear.format(new Date(iso)).replace(/ р\.$/, '');
+}
+
 export function formatDate(iso) {
   return formatter.format(new Date(iso));
 }

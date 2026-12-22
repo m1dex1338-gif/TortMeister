@@ -94,7 +94,12 @@ export function App() {
 
   return (
     <div className="app">
-      <Header route={path} actions={<ThemeToggle />} account={<SignInDialog />} />
+      <Header
+        route={path}
+        actions={<ThemeToggle />}
+        account={<SignInDialog />}
+        compactOnMobile={path === '/bakers' || path.endsWith('/order')}
+      />
       <main className="page" ref={main} tabIndex={-1}>
         <Suspense fallback={<PageSkeleton />}>
           <PageContent path={path} query={new URLSearchParams(search)} showSteps={hash === '#steps'} />

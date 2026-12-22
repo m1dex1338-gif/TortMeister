@@ -4,7 +4,9 @@ import { Button } from '../../shared/ui/Button';
 import { Card } from '../../shared/ui/Card';
 import { Chip } from '../../shared/ui/Chip';
 import { Input } from '../../shared/ui/Input';
-import { formatDate } from '../bakers/availability';
+import { useMobileLayout } from '../../shared/hooks/useMobileLayout';
+import { IconCalendar } from '../../shared/icons/icons';
+import { formatDate, formatDateWithYear } from '../bakers/availability';
 import { DateDialog } from './dialogs/DateDialog';
 import { ContactDialog } from './dialogs/ContactDialog';
 import { ReferenceUpload } from './ReferenceUpload';
@@ -12,9 +14,12 @@ import { RequestPreview } from './RequestPreview';
 import './OrderPage.css';
 
 const desserts = ['Торт', 'Капкейки', 'Бенто-торт'];
+const guestForms = { one: 'гість', few: 'гості', many: 'гостей', other: 'гостя' };
+const guestPlural = new Intl.PluralRules('uk-UA');
 const numberFormat = new Intl.NumberFormat('uk-UA', { useGrouping: 'always' });
 
 export function OrderPage({ baker, selectedDate, query }) {
+  const mobile = useMobileLayout();
   const [dessert, setDessert] = useState(desserts[0]);
   const [weight, setWeight] = useState('2');
   const [guests, setGuests] = useState('10');
@@ -26,6 +31,8 @@ export function OrderPage({ baker, selectedDate, query }) {
   const [stage, setStage] = useState('edit');
   const [contact, setContact] = useState({ name: '', phone: '', telegram: true });
   const price = weight && Number(weight) >= 2 ? numberFormat.format(Number(weight) * baker.price) : '';
+  const displayedDate = date || baker.dates[0];
+  const guestLabel = guestForms[guestPlural.select(guests)];
   const filters = new URLSearchParams(query);
   if (date) filters.set('date', date);
   const profilePath = `#/bakers/${baker.id}${filters.size ? '?' + filters : ''}`;
@@ -38,6 +45,10 @@ export function OrderPage({ baker, selectedDate, query }) {
   function confirmDate(value) {
     setDate(value);
     setStage(stage === 'date-and-contact' ? 'contact' : 'edit');
+  }
+
+  function openDatePicker(event) {
+    if (event.currentTarget.form.reportValidity()) setStage('date');
   }
 
   function closeDialog() {
@@ -57,16 +68,18 @@ export function OrderPage({ baker, selectedDate, query }) {
         <form className="order-form" onSubmit={requestContact}>
           <div className="order-form__fields">
             <div className="order-form__type" role="group" aria-label="Тип десерту">
-              <p>Тип десерту</p>
+              {!mobile && <p>Тип десерту</p>}
               <div className="order-form__chips">
                 {desserts.map((type) => (
-                  <Chip key={type} selected={type === dessert} onClick={() => setDessert(type)}>{type}</Chip>
+                  <Chip key={type} selected={type === dessert} onClick={() => setDessert(type)}>
+                    {mobile && type === 'Бенто-торт' ? 'Бенто' : type}
+                  </Chip>
                 ))}
               </div>
             </div>
             <Input
               label="Смак"
-              placeholder="Ваніль-малина з фісташковим кремом"
+              placeholder={mobile ? 'Ваніль-малина' : 'Ваніль-малина з фісташковим кремом'}
               value={taste}
               onChange={(event) => setTaste(event.target.value)}
             />
@@ -91,44 +104,69 @@ export function OrderPage({ baker, selectedDate, query }) {
                 onChange={(event) => setGuests(event.target.value)}
               />
             </div>
-            <Input
-              label="Побажання до декору"
-              placeholder="Пастельні рожеві відтінки, живі квіти, надпис «З Днем народження!»"
-              value={decor}
-              onChange={(event) => setDecor(event.target.value)}
-            />
-            <Input
-              label="Алергії та обмеження"
-              placeholder="Без горіхів"
-              value={allergies}
-              onChange={(event) => setAllergies(event.target.value)}
-            />
-            <ReferenceUpload file={file} onChange={setFile} />
-            <div className="order-form__date">
-              <p>Дата виконання: {date ? formatDate(date) : 'Дата не обрана'}</p>
-              <Button
-                variant="secondary"
-                aria-haspopup="dialog"
-                onClick={(event) => {
-                  if (event.currentTarget.form.reportValidity()) setStage('date');
-                }}
-              >
-                Обрати дату
-              </Button>
-            </div>
+            {mobile ? (
+              <div className="input order-form__date-picker">
+                <span>Дата виконання</span>
+                <button
+                  type="button"
+                  className="input__box"
+                  aria-label="Обрати дату"
+                  aria-describedby="order-date-value"
+                  aria-haspopup="dialog"
+                  onClick={openDatePicker}
+                >
+                  <span id="order-date-value">
+                    {!date && <span className="order-form__date-hint">Запропонована дата. </span>}
+                    {formatDateWithYear(displayedDate)}
+                  </span>
+                  <IconCalendar />
+                </button>
+              </div>
+            ) : (
+              <>
+                <Input
+                  label="Побажання до декору"
+                  placeholder="Пастельні рожеві відтінки, живі квіти, надпис «З Днем народження!»"
+                  value={decor}
+                  onChange={(event) => setDecor(event.target.value)}
+                />
+                <Input
+                  label="Алергії та обмеження"
+                  placeholder="Без горіхів"
+                  value={allergies}
+                  onChange={(event) => setAllergies(event.target.value)}
+                />
+                <ReferenceUpload file={file} onChange={setFile} />
+                <div className="order-form__date">
+                  <p>Дата виконання: {date ? formatDate(date) : 'Дата не обрана'}</p>
+                  <Button variant="secondary" aria-haspopup="dialog" onClick={openDatePicker}>
+                    Обрати дату
+                  </Button>
+                </div>
+              </>
+            )}
           </div>
           <Card className="order-summary">
             <h2>Ваш запит</h2>
             <dl aria-live="polite">
-              <div><dt>Кондитер</dt><dd>{baker.shortName}</dd></div>
-              <div><dt>Вага</dt><dd>{weight ? weight + ' кг' : '—'}</dd></div>
-              <div>
-                <dt>Дата</dt>
-                <dd title={date ? undefined : 'Найближча вільна дата до підтвердження'}>
-                  {formatDate(date || baker.dates[0])}
-                </dd>
-              </div>
-              <div><dt>Гості</dt><dd>{guests || '—'}</dd></div>
+              {mobile ? (
+                <div>
+                  <dt>Вага / Гості</dt>
+                  <dd>{weight ? weight + ' кг' : '—'} · {guests ? guests + ' ' + guestLabel : '—'}</dd>
+                </div>
+              ) : (
+                <>
+                  <div><dt>Кондитер</dt><dd>{baker.shortName}</dd></div>
+                  <div><dt>Вага</dt><dd>{weight ? weight + ' кг' : '—'}</dd></div>
+                  <div>
+                    <dt>Дата</dt>
+                    <dd title={date ? undefined : 'Найближча вільна дата до підтвердження'}>
+                      {formatDate(displayedDate)}
+                    </dd>
+                  </div>
+                  <div><dt>Гості</dt><dd>{guests || '—'}</dd></div>
+                </>
+              )}
               <div><dt>Орієнтовна ціна</dt><dd>{price ? `від ${price} грн` : '—'}</dd></div>
             </dl>
             <Button type="submit" aria-haspopup="dialog">Надіслати запит</Button>
