@@ -1,0 +1,15 @@
+.cake-photo {
+  display: grid;
+  overflow: hidden;
+  aspect-ratio: var(--ratio-cake-photo);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-brand-subtle);
+}
+
+.cake-photo > * { grid-area: 1 / 1; }
+.cake-photo__image { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.cake-photo__image[data-loaded="false"] { opacity: 0; }
+.cake-photo__fallback { display: flex; place-self: center; align-items: center; gap: var(--space-sm); }
+.gallery__card h2 { font-size: var(--type-body-lg-size); line-height: var(--type-body-lg-line); }
+.gallery__card p { color: var(--color-text-secondary); }
+.gallery__card a { color: var(--color-text-link); }

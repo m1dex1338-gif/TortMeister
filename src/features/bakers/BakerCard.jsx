@@ -1,14 +1,17 @@
 import { Card } from '../../shared/ui/Card';
 import { Badge } from '../../shared/ui/Badge';
-import { IconCake } from '../../shared/icons/icons';
+import { CakePhoto } from '../gallery/CakePhoto';
+import { cakes } from '../gallery/cakes';
 
-export function BakerCard({ name, date, price, rating }) {
+export function BakerCard({ baker, heading: Heading = 'h3' }) {
+  const cake = cakes.find(({ bakerId }) => bakerId === baker.id);
+
   return (
     <Card className="baker">
-      <div className="baker__photo"><IconCake /></div>
-      <h3>{name}</h3>
-      <Badge>Вільно: {date}</Badge>
-      <p className="baker__meta"><strong>від {price} грн/кг</strong><span>★ {rating}</span></p>
+      <CakePhoto cake={cake} className="baker__photo" />
+      <Heading><a href={`#/bakers/${baker.id}`}>{baker.name}</a></Heading>
+      <Badge>Вільно: {baker.date}</Badge>
+      <p className="baker__meta"><strong>від {baker.price} грн/кг</strong><span>★ {baker.rating}</span></p>
     </Card>
   );
 }
