@@ -1,4 +1,5 @@
 .app { max-width: var(--layout-max); margin: 0 auto; }
+.page:focus { outline: none; }
 .page { display: flex; flex-direction: column; gap: var(--space-2xl); padding: var(--space-2xl) var(--space-page-margin) var(--space-3xl); }
 @media (width < 48rem) { .page { gap: var(--space-lg); padding: var(--space-lg) var(--space-page-margin-mobile) var(--space-xl); } }
 
@@ -8,11 +9,9 @@
 .subpage__intro > p, .subpage__empty > p { color: var(--color-text-secondary); font-size: var(--type-body-size); }
 .subpage__empty { display: grid; gap: var(--space-sm); padding: var(--space-lg); border-radius: var(--radius-lg); background: var(--color-bg-surface); }
 .subpage__back, .subpage__empty a { color: var(--color-text-link); justify-self: start; }
-.baker-profile { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: var(--space-gutter); }
 .page-skeleton__title { min-height: var(--size-control); width: min(100%, var(--layout-title)); }
 .page-skeleton__line { min-height: var(--type-body-line); }
 
 @media (width < 48rem) {
   .subpage h1 { font-size: var(--type-h2-size); line-height: var(--type-h2-line); }
-  .baker-profile { grid-template-columns: 1fr; }
 }

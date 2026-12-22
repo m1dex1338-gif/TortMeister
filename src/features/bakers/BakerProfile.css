@@ -1,0 +1,84 @@
+.subpage.profile {
+  gap: var(--space-xl);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.baker-profile {
+  display: grid;
+  grid-template-columns: min(45%, var(--profile-image-width)) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-xl);
+}
+
+.profile .profile__photo {
+  aspect-ratio: auto;
+  height: var(--profile-image-height);
+  border-radius: var(--radius-lg);
+}
+.profile__photo img { object-position: center top; }
+
+.profile__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.profile__details p, .profile-panel p { color: var(--color-text-secondary); }
+.profile__rating, .profile-panel p {
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+}
+.profile__price {
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-line);
+  font-weight: var(--type-weight-strong);
+}
+
+.profile__tags, .profile__dates, .profile__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.profile__dates a { display: flex; border-radius: var(--radius-pill); }
+.profile__dates a:hover, .profile__dates .profile__selected {
+  outline: var(--stroke-default) solid var(--color-text-success);
+  outline-offset: var(--stroke-focus);
+}
+
+.profile__actions { gap: var(--space-compact); }
+.profile__actions .button { padding-inline: var(--space-xs); }
+
+.profile__panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+
+.card.profile-panel {
+  padding: var(--space-cozy) var(--space-lg);
+  border-radius: var(--radius-xl);
+}
+
+.profile-panel h2 {
+  font-size: var(--type-h4-size);
+  line-height: var(--type-h4-line);
+}
+
+.message-draft textarea {
+  padding: var(--space-compact);
+  border-radius: var(--input-radius);
+  border: var(--input-border-width) solid var(--input-border-default);
+  background: var(--input-bg-default);
+  color: var(--input-text-value);
+  font: inherit;
+  resize: vertical;
+}
+.message-draft textarea:focus-visible { outline: var(--input-focus-width) solid var(--input-border-focus); }
+
+@media (width < 64rem) {
+  .baker-profile, .profile__panels { grid-template-columns: minmax(0, 1fr); }
+  .profile .profile__photo { height: auto; aspect-ratio: var(--profile-photo-ratio); }
+}
+@media (width < 48rem) {
+  .profile__actions .button { flex: 1; }
+}

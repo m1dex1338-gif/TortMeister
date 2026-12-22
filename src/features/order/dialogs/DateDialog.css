@@ -55,9 +55,13 @@
 
 .order-calendar__days button:disabled {
   border-color: transparent;
-  background: var(--dialog-day-busy);
+  background: var(--color-bg-surface);
   color: var(--color-text-muted);
   cursor: not-allowed;
+}
+
+.order-calendar__days button[data-booked="true"] {
+  background: var(--dialog-day-busy);
 }
 
 .order-calendar__days button[aria-pressed="true"]:enabled {

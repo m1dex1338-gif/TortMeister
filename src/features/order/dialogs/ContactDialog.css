@@ -1,0 +1,34 @@
+.order-contact {
+  display: grid;
+  gap: var(--space-cozy);
+}
+
+.order-contact .input__box:has([aria-invalid="true"]) {
+  border-color: var(--color-border-error);
+  outline-color: var(--color-border-error);
+}
+
+.order-contact [role="alert"] {
+  margin-top: var(--space-xs);
+  color: var(--color-text-error);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}
+
+.order-contact__telegram {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-sm);
+  min-height: var(--size-touch-min);
+  cursor: pointer;
+}
+
+.order-contact__telegram input {
+  flex: none;
+  margin: 0;
+  width: var(--space-md);
+  height: var(--space-md);
+  accent-color: var(--color-bg-brand);
+  cursor: pointer;
+}
