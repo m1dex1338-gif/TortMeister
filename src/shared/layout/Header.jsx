@@ -4,7 +4,7 @@ import { IconCake, IconMenu } from '../icons/icons';
 import { navigation } from './navigation';
 import './layout.css';
 
-export function Header({ actions, onSignIn, route }) {
+export function Header({ actions, account, route }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -14,7 +14,7 @@ export function Header({ actions, onSignIn, route }) {
         {navigation.map(({ label, href }) => (
           <a key={href} href={href} aria-current={href === `#${route}` ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>
         ))}
-        <Button variant="secondary" onClick={onSignIn}>Увійти</Button>
+        {account}
       </nav>
       <div className="header__actions">
         {actions}
