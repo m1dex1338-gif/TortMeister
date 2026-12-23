@@ -1,0 +1,1 @@
+import{_ as e}from"./index-D5eMgGt_.js";var t=e();function n({href:e,parent:n,current:r}){return t.jsxs(`nav`,{className:`breadcrumb`,"aria-label":`Шлях до сторінки`,children:[t.jsx(`a`,{href:e,children:n}),t.jsxs(`span`,{"aria-current":`page`,children:[` / `,r]})]})}export{n as t};

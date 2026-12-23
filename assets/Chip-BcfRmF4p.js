@@ -1,0 +1,1 @@
+/* empty css             */import{_ as e}from"./index-D5eMgGt_.js";var t=e();function n({selected:e,children:n,...r}){return e===void 0?t.jsx(`span`,{className:`chip`,children:n}):t.jsx(`button`,{type:`button`,className:`chip`,"aria-pressed":e,...r,children:n})}export{n as t};
