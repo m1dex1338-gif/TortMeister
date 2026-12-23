@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { Input } from '../../../shared/ui/Input';
 import { OrderDialog } from './OrderDialog';
 import './ContactDialog.css';
@@ -10,8 +10,6 @@ function validPhone(value) {
 
 export function ContactDialog({ baker, weight, date, contact, onContactChange, onClose, onConfirm }) {
   const [touched, setTouched] = useState({});
-  const nameErrorId = useId();
-  const phoneErrorId = useId();
   const invalidName = !contact.name.trim();
   const invalidPhone = !validPhone(contact.phone);
   const showNameError = touched.name && invalidName;
@@ -46,7 +44,7 @@ export function ContactDialog({ baker, weight, date, contact, onContactChange, o
       cancelLabel="Назад"
       confirmLabel="Надіслати запит"
     >
-      <div className="order-contact">
+      <div className="order-contact" onBlur={markTouched}>
         <div>
           <Input
             label="Ім’я"
@@ -55,12 +53,11 @@ export function ContactDialog({ baker, weight, date, contact, onContactChange, o
             placeholder="Олена"
             value={contact.name}
             onChange={update}
-            onBlur={markTouched}
             required
             aria-invalid={showNameError}
-            aria-describedby={showNameError ? nameErrorId : undefined}
+            aria-describedby={showNameError ? 'contact-name-error' : undefined}
           />
-          {showNameError && <p id={nameErrorId} role="alert">Вкажіть своє ім’я.</p>}
+          {showNameError && <p id="contact-name-error" role="alert">Вкажіть своє ім’я.</p>}
         </div>
         <div>
           <Input
@@ -71,13 +68,12 @@ export function ContactDialog({ baker, weight, date, contact, onContactChange, o
             placeholder="+380 __ ___ __ __"
             value={contact.phone}
             onChange={update}
-            onBlur={markTouched}
             required
             aria-invalid={showPhoneError}
-            aria-describedby={showPhoneError ? phoneErrorId : undefined}
+            aria-describedby={showPhoneError ? 'contact-phone-error' : undefined}
           />
           {showPhoneError && (
-            <p id={phoneErrorId} role="alert">Введіть повний номер у форматі +380 XX XXX XX XX.</p>
+            <p id="contact-phone-error" role="alert">Введіть повний номер у форматі +380 XX XXX XX XX.</p>
           )}
         </div>
         <label className="order-contact__telegram">

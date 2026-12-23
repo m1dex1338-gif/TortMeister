@@ -3,18 +3,16 @@ import { Header } from '../shared/layout/Header';
 import { Footer } from '../shared/layout/Footer';
 import { Card } from '../shared/ui/Card';
 import { Skeleton } from '../shared/ui/Skeleton';
-import { ThemeToggle } from '../features/theme/ThemeToggle';
-import { SignInDialog } from '../features/account/SignInDialog';
 import { Hero } from '../features/search/Hero';
 import { PopularBakers } from '../features/bakers/PopularBakers';
 import { bakers, popularBakers } from '../features/bakers/bakers';
 import { HowItWorks } from '../features/steps/HowItWorks';
 import './App.css';
 
-const BakerDirectory = lazy(() => import('../features/bakers/BakerDirectory').then(({ BakerDirectory }) => ({ default: BakerDirectory })));
-const BakerProfile = lazy(() => import('../features/bakers/BakerProfile').then(({ BakerProfile }) => ({ default: BakerProfile })));
-const OrderPage = lazy(() => import('../features/order/OrderPage').then(({ OrderPage }) => ({ default: OrderPage })));
-const Gallery = lazy(() => import('../features/gallery/Gallery').then(({ Gallery }) => ({ default: Gallery })));
+const BakerDirectory = lazy(() => import('../features/bakers/BakerDirectory'));
+const BakerProfile = lazy(() => import('../features/bakers/BakerProfile'));
+const OrderPage = lazy(() => import('../features/order/OrderPage'));
+const Gallery = lazy(() => import('../features/gallery/Gallery'));
 
 function subscribeToHash(callback) {
   window.addEventListener('hashchange', callback);
@@ -45,19 +43,6 @@ function PageContent({ path, query, showSteps }) {
   if (path === '/bakers') return <BakerDirectory query={query} />;
   if (path === '/gallery') return <Gallery />;
 
-  const bakerRoute = /^\/bakers\/([^/]+)(\/order)?$/.exec(path);
-  if (bakerRoute) {
-    const baker = bakers.find(({ id }) => id === bakerRoute[1]);
-    if (baker) {
-      const date = query.get('date');
-      const selectedDate = baker.dates.includes(date) ? date : '';
-      if (bakerRoute[2] && baker.dates.length) {
-        return <OrderPage key={baker.id + selectedDate} baker={baker} selectedDate={selectedDate} query={query} />;
-      }
-      return <BakerProfile key={baker.id} baker={baker} selectedDate={selectedDate} query={query} />;
-    }
-  }
-
   if (path === '/') {
     return (
       <>
@@ -66,6 +51,17 @@ function PageContent({ path, query, showSteps }) {
         <HowItWorks showOnMobile={showSteps} />
       </>
     );
+  }
+
+  const match = /^\/bakers\/([^/]+)(\/order)?$/.exec(path);
+  const baker = match && bakers.find(({ id }) => id === match[1]);
+  if (baker) {
+    const date = query.get('date');
+    const selectedDate = baker.dates.includes(date) ? date : '';
+    if (match[2] && baker.dates.length) {
+      return <OrderPage key={baker.id + selectedDate} baker={baker} selectedDate={selectedDate} query={query} />;
+    }
+    return <BakerProfile key={baker.id} baker={baker} selectedDate={selectedDate} query={query} />;
   }
 
   return (
@@ -94,12 +90,7 @@ export function App() {
 
   return (
     <div className="app">
-      <Header
-        route={path}
-        actions={<ThemeToggle />}
-        account={<SignInDialog />}
-        compactOnMobile={path === '/bakers' || path.endsWith('/order')}
-      />
+      <Header route={path} />
       <main className="page" ref={main} tabIndex={-1}>
         <Suspense fallback={<PageSkeleton />}>
           <PageContent path={path} query={new URLSearchParams(search)} showSteps={hash === '#steps'} />

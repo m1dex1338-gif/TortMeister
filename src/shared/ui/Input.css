@@ -4,4 +4,4 @@
 .input__box:focus-within { border-color: var(--input-border-focus); outline: var(--input-focus-width) solid var(--input-border-focus); }
 .input__box input { padding: 0; flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
 .input__box input::placeholder { color: var(--input-text-placeholder); }
-.input__box.input__box--disabled { background: var(--input-bg-disabled); border-color: var(--input-border-disabled); color: var(--input-text-disabled); }
+.input__box:has(input:disabled) { background: var(--input-bg-disabled); border-color: var(--input-border-disabled); color: var(--input-text-disabled); }

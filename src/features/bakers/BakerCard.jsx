@@ -1,3 +1,4 @@
+import { withFilters } from '../../shared/layout/navigation';
 import { Card } from '../../shared/ui/Card';
 import { Badge } from '../../shared/ui/Badge';
 import { CakePhoto } from '../gallery/CakePhoto';
@@ -8,9 +9,7 @@ export function BakerCard({ baker, heading: Heading = 'h3', selectedDate, filter
   const cake = cakes.find(({ bakerId }) => bakerId === baker.id);
   const date = selectedDate || baker.dates[0];
   const displayDate = baker.featured && !compactDate ? formatDate : shortDate;
-  const query = new URLSearchParams(filters);
-  if (selectedDate) query.set('date', selectedDate);
-  const href = `#/bakers/${baker.id}${query.size ? '?' + query : ''}`;
+  const href = withFilters(`#/bakers/${baker.id}`, filters, { date: selectedDate });
 
   return (
     <Card className="baker">

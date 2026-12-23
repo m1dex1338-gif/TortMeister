@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { copyText } from '../../shared/copyText';
 import { Card } from '../../shared/ui/Card';
 import { Button } from '../../shared/ui/Button';
 import { formatDate } from '../bakers/availability';
@@ -25,12 +26,7 @@ export function RequestPreview({ order, onEdit }) {
   ].filter(Boolean).join('\n');
 
   async function copyRequest() {
-    try {
-      await navigator.clipboard.writeText(request);
-      setStatus('Запит скопійовано.');
-    } catch {
-      setStatus('Виділіть текст запиту та скопіюйте його вручну.');
-    }
+    setStatus(await copyText(request, 'Запит скопійовано.'));
   }
 
   return (

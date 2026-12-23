@@ -3,7 +3,7 @@ import { bakers } from '../bakers/bakers';
 import { CakePhoto } from './CakePhoto';
 import { cakes } from './cakes';
 
-export function Gallery() {
+export default function Gallery() {
   return (
     <section className="subpage">
       <header className="subpage__intro">

@@ -25,14 +25,14 @@ function buildMonth(month) {
 }
 
 export function DateDialog({ baker, weight, date, onClose, onConfirm }) {
-  const available = new Set(baker.dates);
-  const [selected, setSelected] = useState(() => available.has(date) ? date : baker.dates[0] || '');
+  const { dates } = baker;
+  const [selected, setSelected] = useState(dates.includes(date) ? date : dates[0] || '');
   const [month, setMonth] = useState(() => (selected || new Date().toISOString()).slice(0, 7));
   const calendar = buildMonth(month);
-  const hasPrevious = baker.dates.some((iso) => iso.slice(0, 7) < month);
-  const hasNext = baker.dates.some((iso) => iso.slice(0, 7) > month);
+  const hasPrevious = dates.some((iso) => iso.slice(0, 7) < month);
+  const hasNext = dates.some((iso) => iso.slice(0, 7) > month);
   const visibleSelection = selected.startsWith(month) ? selected : '';
-  const hasFreeDates = baker.dates.some((iso) => iso.startsWith(month));
+  const hasFreeDates = dates.some((iso) => iso.startsWith(month));
 
   return (
     <OrderDialog
@@ -76,7 +76,7 @@ export function DateDialog({ baker, weight, date, onClose, onConfirm }) {
             const day = Number(iso.slice(-2));
             if (!iso.startsWith(month)) return <span key={iso} aria-hidden="true">{day}</span>;
 
-            const free = available.has(iso);
+            const free = dates.includes(iso);
             const booked = baker.booked?.includes(iso);
             const status = free ? 'вільно' : booked ? 'зайнято' : 'недоступно';
             return (

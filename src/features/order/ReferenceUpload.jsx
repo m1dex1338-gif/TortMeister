@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { IconUpload } from '../../shared/icons/icons';
 import { Button } from '../../shared/ui/Button';
 
+const imageTypes = ['image/jpeg', 'image/png', 'image/webp'];
+
 export function ReferenceUpload({ file, onChange }) {
   const [error, setError] = useState('');
   const [preview, setPreview] = useState('');
-  const [dragging, setDragging] = useState(false);
 
   useEffect(() => {
     if (!file) {
@@ -19,7 +20,7 @@ export function ReferenceUpload({ file, onChange }) {
 
   function chooseFile(nextFile) {
     if (!nextFile) return;
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(nextFile.type)) {
+    if (!imageTypes.includes(nextFile.type)) {
       setError('Оберіть фото у форматі JPG, PNG або WebP.');
       return;
     }
@@ -29,23 +30,10 @@ export function ReferenceUpload({ file, onChange }) {
 
   return (
     <div className="reference">
-      <label
-        className="reference__drop"
-        data-dragging={dragging}
-        onDragOver={(event) => {
-          event.preventDefault();
-          setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(event) => {
-          event.preventDefault();
-          setDragging(false);
-          chooseFile(event.dataTransfer.files[0]);
-        }}
-      >
+      <label className="reference__drop">
         <input
           type="file"
-          accept="image/jpeg,image/png,image/webp"
+          accept={imageTypes.join(',')}
           aria-label="Додати фото-референс"
           onChange={(event) => {
             chooseFile(event.target.files[0]);

@@ -17,11 +17,6 @@ export function OrderDialog({
     return () => element.close();
   }, []);
 
-  function cancel(event) {
-    event.preventDefault();
-    onClose();
-  }
-
   function submit(event) {
     event.preventDefault();
     if (!confirmDisabled) onSubmit(event.currentTarget);
@@ -33,7 +28,7 @@ export function OrderDialog({
       ref={dialog}
       aria-labelledby={titleId}
       aria-describedby={baker.shortName ? summaryId : undefined}
-      onCancel={cancel}
+      onCancel={onClose}
     >
       <form className="order-dialog__form" onSubmit={submit} noValidate>
         <header className="order-dialog__header">

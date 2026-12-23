@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { withFilters } from '../../shared/layout/navigation';
 import { Badge } from '../../shared/ui/Badge';
 import { Breadcrumb } from '../../shared/ui/Breadcrumb';
 import { Button } from '../../shared/ui/Button';
+import { copyText } from '../../shared/copyText';
 import { Card } from '../../shared/ui/Card';
 import { Chip } from '../../shared/ui/Chip';
 import { CakePhoto } from '../gallery/CakePhoto';
@@ -14,12 +16,7 @@ function BakerMessage({ baker }) {
   const [status, setStatus] = useState('');
 
   async function copyMessage() {
-    try {
-      await navigator.clipboard.writeText(message.trim());
-      setStatus('Повідомлення скопійовано.');
-    } catch {
-      setStatus('Виділіть текст і скопіюйте його вручну.');
-    }
+    setStatus(await copyText(message.trim(), 'Повідомлення скопійовано.'));
   }
 
   return (
@@ -44,25 +41,18 @@ function BakerMessage({ baker }) {
 const reviewForms = { one: 'відгук', few: 'відгуки', many: 'відгуків' };
 const plurals = new Intl.PluralRules('uk-UA');
 
-export function BakerProfile({ baker, selectedDate, query }) {
+export default function BakerProfile({ baker, selectedDate, query }) {
   const [writing, setWriting] = useState(false);
   const cake = cakes.find(({ bakerId }) => bakerId === baker.id);
   const reviewLabel = reviewForms[plurals.select(baker.reviews)];
-  const filters = query.size ? '?' + query : '';
   const orderPath = `#/bakers/${baker.id}/order`;
-
-  function orderLink(date) {
-    const params = new URLSearchParams(query);
-    if (date) params.set('date', date);
-    return orderPath + (params.size ? '?' + params : '');
-  }
 
   const dates = baker.dates.slice(0, 3);
   if (selectedDate && !dates.includes(selectedDate)) dates.push(selectedDate);
 
   return (
     <section className="subpage profile">
-      <Breadcrumb href={`#/bakers${filters}`} parent="Кондитери" current={baker.name} />
+      <Breadcrumb href={withFilters('#/bakers', query)} parent="Кондитери" current={baker.name} />
       <div className="baker-profile">
         <CakePhoto cake={cake} className="profile__photo" />
         <div className="profile__details">
@@ -80,7 +70,7 @@ export function BakerProfile({ baker, selectedDate, query }) {
                 {dates.map((date) => (
                   <a
                     key={date}
-                    href={orderLink(date)}
+                    href={withFilters(orderPath, query, { date })}
                     className={date === selectedDate ? 'profile__selected' : undefined}
                     aria-label={`Замовити на ${formatDate(date)}`}
                   >
@@ -91,7 +81,7 @@ export function BakerProfile({ baker, selectedDate, query }) {
             </>
           ) : <p>Наразі вільних дат немає</p>}
           <div className="profile__actions">
-            <Button href={dates.length ? orderLink(selectedDate) : undefined} disabled={!dates.length}>
+            <Button href={dates.length ? withFilters(orderPath, query) : undefined} disabled={!dates.length}>
               Замовити торт
             </Button>
             <Button variant="secondary" aria-expanded={writing} onClick={() => setWriting(!writing)}>

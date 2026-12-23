@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { withFilters } from '../../shared/layout/navigation';
 import { IconCalendar } from '../../shared/icons/icons';
 import { Badge } from '../../shared/ui/Badge';
 import { Button } from '../../shared/ui/Button';
@@ -13,7 +14,7 @@ import './Directory.css';
 
 const calendar = { dates: [...new Set(bakers.flatMap((baker) => baker.dates))] };
 
-export function BakerDirectory({ query }) {
+export default function BakerDirectory({ query }) {
   const mobile = useMobileLayout();
   const pageSize = mobile ? 3 : 8;
   const [calendarOpen, setCalendarOpen] = useState(false);
@@ -27,22 +28,15 @@ export function BakerDirectory({ query }) {
   const hasFilters = occasion || dateText || nutFree || !available || sort !== 'popular';
 
   function updateFilters(changes) {
-    const params = new URLSearchParams(query);
-    params.delete('all');
-    for (const [name, value] of Object.entries(changes)) {
-      if (value) params.set(name, value);
-      else params.delete(name);
-    }
-    window.location.hash = params.size ? `/bakers?${params}` : '/bakers';
+    window.location.hash = withFilters('#/bakers', query, { all: '', ...changes });
   }
 
+  const search = occasion.toLocaleLowerCase('uk');
   const matchingBakers = bakers.filter((baker) => {
     if (available && !baker.dates.length) return false;
     if (dateText && !baker.dates.includes(date)) return false;
     if (nutFree && !baker.nutFree) return false;
-    return !occasion || baker.occasions.some((item) => (
-      item.toLocaleLowerCase('uk').includes(occasion.toLocaleLowerCase('uk'))
-    ));
+    return !search || baker.occasions.some((item) => item.toLocaleLowerCase('uk').includes(search));
   });
 
   if (sort === 'cheapest') matchingBakers.sort((a, b) => a.price - b.price);

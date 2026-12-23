@@ -11,13 +11,14 @@
   border-radius: var(--radius-pill);
 }
 
-button.chip { cursor: pointer; }
-button.chip:hover { background: var(--color-bg-surface-muted); }
-.chip[aria-pressed="true"] {
+label.chip input { position: absolute; opacity: 0; cursor: pointer; }
+button.chip, label.chip { cursor: pointer; }
+button.chip:hover, label.chip:hover { background: var(--color-bg-surface-muted); }
+.chip[aria-pressed="true"], .chip:has(:checked) {
   background: var(--color-bg-brand-subtle);
   border-color: var(--color-border-brand);
 }
-button.chip:focus-visible {
+button.chip:focus-visible, .chip:has(:focus-visible) {
   outline: var(--stroke-focus) solid var(--color-border-focus);
   outline-offset: var(--stroke-focus);
 }
