@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { withFilters } from '../../shared/layout/navigation';
+import { withFilters } from '../bakers/bakers';
 import { Breadcrumb } from '../../shared/ui/Breadcrumb';
 import { Button } from '../../shared/ui/Button';
 import { Card } from '../../shared/ui/Card';
 import { Input } from '../../shared/ui/Input';
-import { useMobileLayout } from '../../shared/hooks/useMobileLayout';
 import { IconCalendar } from '../../shared/icons/icons';
 import { formatDate, formatDateWithYear } from '../bakers/availability';
 import { DateDialog } from './dialogs/DateDialog';
@@ -19,8 +18,7 @@ const guestForms = { one: 'гість', few: 'гості', many: 'гостей',
 const guestPlural = new Intl.PluralRules('uk-UA');
 const numberFormat = new Intl.NumberFormat('uk-UA', { useGrouping: 'always' });
 
-export default function OrderPage({ baker, selectedDate, query }) {
-  const mobile = useMobileLayout();
+export default function OrderPage({ baker, selectedDate, query, mobile }) {
   const [weight, setWeight] = useState('2');
   const [guests, setGuests] = useState('10');
   const [details, setDetails] = useState({ dessert: desserts[0] });

@@ -123,3 +123,12 @@ export const bakers = directory.map(({ dates: november, december, ...baker }, in
 });
 
 export const popularBakers = bakers.filter((baker) => baker.featured);
+
+export function withFilters(path, query, changes = {}) {
+  const params = new URLSearchParams(query);
+  for (const [key, value] of Object.entries(changes)) {
+    if (value) params.set(key, value);
+    else params.delete(key);
+  }
+  return params.size ? `${path}?${params}` : path;
+}

@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useSyncExternalStore } from 'react';
-import { Header } from '../shared/layout/Header';
-import { Footer } from '../shared/layout/Footer';
+import { Header, Footer } from '../shared/layout/Layout';
 import { Card } from '../shared/ui/Card';
 import { Skeleton } from '../shared/ui/Skeleton';
 import { Hero } from '../features/search/Hero';
@@ -19,8 +18,11 @@ function subscribeToHash(callback) {
   return () => window.removeEventListener('hashchange', callback);
 }
 
-function getHash() {
-  return window.location.hash;
+const mobileScreen = window.matchMedia('(width < 48rem)');
+
+function subscribeToScreen(callback) {
+  mobileScreen.addEventListener('change', callback);
+  return () => mobileScreen.removeEventListener('change', callback);
 }
 
 function PageSkeleton() {
@@ -39,8 +41,8 @@ function PageSkeleton() {
   );
 }
 
-function PageContent({ path, query, showSteps }) {
-  if (path === '/bakers') return <BakerDirectory query={query} />;
+function PageContent({ path, query, showSteps, mobile }) {
+  if (path === '/bakers') return <BakerDirectory query={query} mobile={mobile} />;
   if (path === '/gallery') return <Gallery />;
 
   if (path === '/') {
@@ -59,7 +61,7 @@ function PageContent({ path, query, showSteps }) {
     const date = query.get('date');
     const selectedDate = baker.dates.includes(date) ? date : '';
     if (match[2] && baker.dates.length) {
-      return <OrderPage key={baker.id + selectedDate} baker={baker} selectedDate={selectedDate} query={query} />;
+      return <OrderPage mobile={mobile} key={baker.id + selectedDate} baker={baker} selectedDate={selectedDate} query={query} />;
     }
     return <BakerProfile key={baker.id} baker={baker} selectedDate={selectedDate} query={query} />;
   }
@@ -73,7 +75,8 @@ function PageContent({ path, query, showSteps }) {
 }
 
 export function App() {
-  const hash = useSyncExternalStore(subscribeToHash, getHash);
+  const hash = useSyncExternalStore(subscribeToHash, () => window.location.hash);
+  const mobile = useSyncExternalStore(subscribeToScreen, () => mobileScreen.matches);
   const [path, search] = hash.startsWith('#/') ? hash.slice(1).split('?', 2) : ['/'];
   const main = useRef(null);
   const previousPath = useRef(path);
@@ -90,10 +93,15 @@ export function App() {
 
   return (
     <div className="app">
-      <Header route={path} />
+      <Header route={path} mobile={mobile} />
       <main className="page" ref={main} tabIndex={-1}>
         <Suspense fallback={<PageSkeleton />}>
-          <PageContent path={path} query={new URLSearchParams(search)} showSteps={hash === '#steps'} />
+          <PageContent
+            path={path}
+            query={new URLSearchParams(search)}
+            showSteps={hash === '#steps'}
+            mobile={mobile}
+          />
         </Suspense>
       </main>
       <Footer />

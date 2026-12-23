@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { withFilters } from '../../shared/layout/navigation';
+import { withFilters } from './bakers';
 import { Badge } from '../../shared/ui/Badge';
 import { Breadcrumb } from '../../shared/ui/Breadcrumb';
-import { Button } from '../../shared/ui/Button';
-import { copyText } from '../../shared/copyText';
+import { Button, CopyButton } from '../../shared/ui/Button';
 import { Card } from '../../shared/ui/Card';
 import { Chip } from '../../shared/ui/Chip';
 import { CakePhoto } from '../gallery/CakePhoto';
@@ -14,10 +13,6 @@ import './BakerProfile.css';
 function BakerMessage({ baker }) {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState('');
-
-  async function copyMessage() {
-    setStatus(await copyText(message.trim(), 'Повідомлення скопійовано.'));
-  }
 
   return (
     <Card className="profile-panel message-draft">
@@ -32,7 +27,9 @@ function BakerMessage({ baker }) {
           setStatus('');
         }}
       />
-      <Button disabled={!message.trim()} onClick={copyMessage}>Скопіювати повідомлення</Button>
+      <CopyButton text={message.trim()} successMessage="Повідомлення скопійовано." onStatus={setStatus}>
+        Скопіювати повідомлення
+      </CopyButton>
       <p role="status">{status}</p>
     </Card>
   );

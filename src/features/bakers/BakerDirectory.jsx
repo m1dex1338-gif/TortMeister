@@ -1,21 +1,18 @@
 import { useState } from 'react';
-import { withFilters } from '../../shared/layout/navigation';
 import { IconCalendar } from '../../shared/icons/icons';
 import { Badge } from '../../shared/ui/Badge';
 import { Button } from '../../shared/ui/Button';
 import { Chip } from '../../shared/ui/Chip';
 import { DateDialog } from '../order/dialogs/DateDialog';
 import { BakerCard } from './BakerCard';
-import { bakers } from './bakers';
+import { bakers, withFilters } from './bakers';
 import { formatDate, parseDate } from './availability';
-import { useMobileLayout } from '../../shared/hooks/useMobileLayout';
 import './bakers.css';
 import './Directory.css';
 
 const calendar = { dates: [...new Set(bakers.flatMap((baker) => baker.dates))] };
 
-export default function BakerDirectory({ query }) {
-  const mobile = useMobileLayout();
+export default function BakerDirectory({ query, mobile }) {
   const pageSize = mobile ? 3 : 8;
   const [calendarOpen, setCalendarOpen] = useState(false);
   const occasion = query.get('occasion')?.trim() ?? '';

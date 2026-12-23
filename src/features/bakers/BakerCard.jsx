@@ -1,4 +1,4 @@
-import { withFilters } from '../../shared/layout/navigation';
+import { withFilters } from './bakers';
 import { Card } from '../../shared/ui/Card';
 import { Badge } from '../../shared/ui/Badge';
 import { CakePhoto } from '../gallery/CakePhoto';

@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { copyText } from '../../shared/copyText';
 import { Card } from '../../shared/ui/Card';
-import { Button } from '../../shared/ui/Button';
+import { Button, CopyButton } from '../../shared/ui/Button';
 import { formatDate } from '../bakers/availability';
 
 export function RequestPreview({ order, onEdit }) {
@@ -25,10 +24,6 @@ export function RequestPreview({ order, onEdit }) {
     `Оновлення в Telegram: ${contact.telegram ? 'так' : 'ні'}`,
   ].filter(Boolean).join('\n');
 
-  async function copyRequest() {
-    setStatus(await copyText(request, 'Запит скопійовано.'));
-  }
-
   return (
     <Card className="order-preview">
       <h2 tabIndex={-1} ref={heading}>Запит сформовано</h2>
@@ -36,7 +31,9 @@ export function RequestPreview({ order, onEdit }) {
       <p className="order-preview__text">{request}</p>
       <div className="order-preview__actions">
         <Button variant="secondary" onClick={onEdit}>Редагувати</Button>
-        <Button onClick={copyRequest}>Скопіювати запит</Button>
+        <CopyButton text={request} successMessage="Запит скопійовано." onStatus={setStatus}>
+          Скопіювати запит
+        </CopyButton>
       </div>
       <p role="status">{status}</p>
     </Card>

@@ -3,13 +3,25 @@ import { SignInDialog } from '../../features/account/SignInDialog';
 import { ThemeToggle } from '../../features/theme/ThemeToggle';
 import { Button } from '../ui/Button';
 import { IconCake, IconMenu } from '../icons/icons';
-import { navigation } from './navigation';
-import { useMobileLayout } from '../hooks/useMobileLayout';
 import './layout.css';
 
-export function Header({ route }) {
+const navigation = [
+  { label: 'Кондитери', href: '#/bakers' },
+  { label: 'Галерея робіт', href: '#/gallery' },
+  { label: 'Як це працює', href: '#steps' },
+];
+
+function NavLinks({ route, onNavigate }) {
+  return navigation.map(({ label, href }) => (
+    <a key={href} href={href} aria-current={href === `#${route}` ? 'page' : undefined} onClick={onNavigate}>
+      {label}
+    </a>
+  ));
+}
+
+export function Header({ route, mobile }) {
   const [open, setOpen] = useState(false);
-  const themeInMenu = useMobileLayout() && (route === '/bakers' || route.endsWith('/order'));
+  const themeInMenu = mobile && (route === '/bakers' || route.endsWith('/order'));
 
   return (
     <header className="header">
@@ -17,11 +29,7 @@ export function Header({ route }) {
         <IconCake />ТортМайстер
       </a>
       <nav id="main-navigation" aria-label="Основна навігація" className={`header__nav ${open ? 'header__nav--open' : ''}`}>
-        {navigation.map(({ label, href }) => (
-          <a key={href} href={href} aria-current={href === `#${route}` ? 'page' : undefined} onClick={() => setOpen(false)}>
-            {label}
-          </a>
-        ))}
+        <NavLinks route={route} onNavigate={() => setOpen(false)} />
         <SignInDialog />
         {themeInMenu && <div className="header__actions"><ThemeToggle /></div>}
       </nav>
@@ -39,5 +47,17 @@ export function Header({ route }) {
         </Button>
       </div>
     </header>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <span className="footer__logo"><IconCake />ТортМайстер © 2026</span>
+      <nav className="footer__nav" aria-label="Навігація в підвалі">
+        <NavLinks />
+        <span>Контакти</span>
+      </nav>
+    </footer>
   );
 }

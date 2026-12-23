@@ -1,4 +1,4 @@
-import { withFilters } from '../../shared/layout/navigation';
+import { withFilters } from '../bakers/bakers';
 import { Button } from '../../shared/ui/Button';
 import { Input } from '../../shared/ui/Input';
 import { IconCalendar } from '../../shared/icons/icons';
